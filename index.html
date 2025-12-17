@@ -1,0 +1,86 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+</head>
+<body>
+    <h1> Welcome!</h1>
+    <h2>Create your new account</h2>
+
+
+<form action="https://httpbin.org/post" method="post">
+   
+    <!-- First Name field -->
+    <div>
+    <label for="first_name">First Name:</label>
+        <input 
+            type="text" 
+            name="first_name" 
+            id="first_name" 
+            placeholder="Your first name">
+  </div>
+  
+    <!-- Last Name field -->
+  <div>
+    <label for="last_name">Last Name:</label>
+        <input 
+            type="text" 
+            name="last_name" 
+            id="last_name" 
+            placeholder="Your last name">
+  </div>
+
+  
+  <!-- Date of Birth field -->
+  <div>
+    <label for="dob">Date of Birth:</label>
+        <input
+        type="date"
+        name="dob"
+        id="dob">
+  </div>
+
+  <!-- Age field -->
+  <div>
+    <label for="age">Age:</label>
+        <input 
+            type="number" 
+            name="age" 
+            id="age">
+  </div>
+    
+  <!-- Username field -->
+  <div>
+    <label for="user_name">Username:</label>
+        <input 
+            type="text" 
+            name="user_name" 
+            id="user_name" 
+            placeholder="Create a unique username">
+  </div>
+
+  <!-- Password field -->
+  <div>
+    <label for="user_password">Password:</label>
+        <input type="password"
+            name="password"
+            id="user_password">
+
+  </div>
+
+  <!-- Email Address field -->
+  <div> 
+    <label for="email"> Email Address:</label>
+        <input 
+            type="email" 
+            name="email" 
+            id="email" 
+            placeholder="Create an email address">
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+</body>
+
+</html>
