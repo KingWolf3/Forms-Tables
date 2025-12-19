@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outside Form Test</title>
+</head>
+
+<body>
+  <!-- Testing form controls outside of a <form> element -->
+
+  <div>
+    <label for="oneFunFact">What's a fun fact about you?</label>
+    <input type="text" id="oneFunFact" />
+    <button type="button" id="postBtn">Post</button>
+  </div>
+
+  <h1 id="funFactOutput"></h1>
+
+  <script>
+    const input = document.getElementById('oneFunFact');
+    const output = document.getElementById('funFactOutput');
+    const button = document.getElementById('postBtn');
+
+    button.addEventListener('click', () => {
+      output.textContent = input.value.trim();
+    });
+  </script>
+</body>
+</html>
