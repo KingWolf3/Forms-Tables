@@ -1,111 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Webpage</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My First Webpage</title>
 </head>
 <body>
-    <h1>Welcome!</h1>
-    <h2>Create your new account</h2>
+  <h1>Welcome!</h1>
+  <h2>Create your new account</h2>
 
-
-<form action="https://httpbin.org/post" method="post">
-   
-    <!-- First Name field -->
+  <form action="https://httpbin.org/post" method="post">
+    
+    <!-- First Name -->
     <div>
-    <label for="first_name">First Name:</label>
-        <input 
-            type="text" 
-            name="first_name" 
-            id="first_name" 
-            placeholder="Your first name">
-  </div>
-  
-    <!-- Last Name field -->
-  <div>
-    <label for="last_name">Last Name:</label>
-        <input 
-            type="text" 
-            name="last_name" 
-            id="last_name" 
-            placeholder="Your last name">
-  </div>
+      <label for="first_name">First Name:</label>
+      <input 
+        type="text" 
+        name="first_name" 
+        id="first_name" 
+        placeholder="Your first name" />
+    </div>
+    
+    <!-- Last Name -->
+    <div>
+      <label for="last_name">Last Name:</label>
+      <input 
+        type="text" 
+        name="last_name" 
+        id="last_name" 
+        placeholder="Your last name" />
+    </div>
 
-  
-  <!-- Date of Birth field -->
-  <div>
-    <label for="dob">Date of Birth:</label>
-        <input
+    <!-- Date of Birth -->
+    <div>
+      <label for="dob">Date of Birth:</label>
+      <input
         type="date"
         name="dob"
-        id="dob">
-  </div>
+        id="dob" />
+    </div>
 
-  <!-- Age field -->
-  <div>
-    <label for="age">Age:</label>
-        <input 
-            type="number" 
-            name="age" 
-            id="age">
-  </div>
-    
-  <!-- Username field -->
-  <div>
-    <label for="user_name">Username:</label>
-        <input 
-            type="text" 
-            name="user_name" 
-            id="user_name" 
-            placeholder="Create a unique username">
-  </div>
+    <!-- Calculated Age (derived from DOB) -->
+    <p id="calculatedAge"></p>
 
-  <!-- Password field -->
-  <div>
-    <label for="user_password">Password:</label>
-        <input type="password"
-            name="password"
-            id="user_password">
+    <!-- Username -->
+    <div>
+      <label for="user_name">Username:</label>
+      <input 
+        type="text" 
+        name="user_name" 
+        id="user_name" 
+        placeholder="Create a unique username" />
+    </div>
 
-  </div>
+    <!-- Password -->
+    <div>
+      <label for="user_password">Password:</label>
+      <input type="password"
+        name="password"
+        id="user_password" />
+    </div>
 
-  <!-- Email Address field -->
-  <div> 
-    <label for="email"> Email Address:</label>
-        <input 
-            type="email" 
-            name="email" 
-            id="email" 
-            placeholder="Create an email address">
-  </div>
+    <!-- Email Address -->
+    <div> 
+      <label for="email"> Email Address:</label>
+      <input 
+        type="email" 
+        name="email" 
+        id="email" 
+        placeholder="Create an email address" />
+    </div>
 
-  <!-- About You field (from OutsideFormTest.html) -->
-<div>
-    <label for="oneFunFact">What's a fun fact about you?</label>
-    <input type="text" id="oneFunFact" name="fun_fact" />
-    <button type="button" id="postBtn">Post</button>
-  </div>
+    <!-- Fun Fact (JS output below) -->
+    <div>
+      <label for="oneFunFact">What's a fun fact about you?</label>
+      <input type="text" id="oneFunFact" name="fun_fact" />
+      <button type="button" id="postBtn">Post</button>
+    </div>
 
-  <h3 id="funFactOutput"></h3>
+    <h3 id="funFactOutput"></h3>
 
-  <script>
-    const input = document.getElementById('oneFunFact');
-    const output = document.getElementById('funFactOutput');
-    const button = document.getElementById('postBtn');
+    <!-- Page JavaScript -->
+    <script>
+      const input = document.getElementById('oneFunFact');
+      const output = document.getElementById('funFactOutput');
+      const button = document.getElementById('postBtn');
 
-    button.addEventListener('click', () => {
-      const value = input.value.trim();
-      if (!value) return;
-      output.textContent = value;
-      input.value = '';
-    });
-  </script>
+      button.addEventListener('click', () => {
+        const value = input.value.trim();
+        if (!value) return;
+        output.textContent = value;
+        input.value = '';
+      });
 
-  <button type="submit">Submit</button>
-</form>
+      const dobInput = document.getElementById('dob');
+      const ageOutput = document.getElementById('calculatedAge');
 
+      dobInput.addEventListener('change', () => {
+        const dob = new Date(dobInput.value);
+        if (isNaN(dob)) return;
+
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const monthDiff = today.getMonth() - dob.getMonth();
+
+        if (
+          monthDiff < 0 ||
+          (monthDiff === 0 && today.getDate() < dob.getDate())
+        ) {
+          age--;
+        }
+
+        ageOutput.textContent = `Age: ${age}`;
+      });
+    </script>
+
+    <!-- Submit Form -->
+    <button type="submit">Submit</button>
+
+  </form>
 
 </body>
-
 </html>
