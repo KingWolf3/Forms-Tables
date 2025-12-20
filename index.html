@@ -10,25 +10,15 @@
   <h2>Create your new account</h2>
 
   <form action="https://httpbin.org/post" method="post">
-    
-    <!-- First Name -->
+
+    <!-- Full Name -->
     <div>
-      <label for="first_name">First Name:</label>
+      <label for="full_name">Full Name:</label>
       <input 
         type="text" 
-        name="first_name" 
-        id="first_name" 
-        placeholder="Your first name" />
-    </div>
-    
-    <!-- Last Name -->
-    <div>
-      <label for="last_name">Last Name:</label>
-      <input 
-        type="text" 
-        name="last_name" 
-        id="last_name" 
-        placeholder="Your last name" />
+        name="full_name" 
+        id="full_name" 
+        placeholder="Enter your full name" />
     </div>
 
     <!-- Date of Birth -->
@@ -80,45 +70,119 @@
 
     <h3 id="funFactOutput"></h3>
 
-    <!-- Page JavaScript -->
-    <script>
-      const input = document.getElementById('oneFunFact');
-      const output = document.getElementById('funFactOutput');
-      const button = document.getElementById('postBtn');
+    <!-- Extra Practice: Review Before Submit (Data table)-->
+    <button type="button" id="reviewBtn">Review Information</button>
 
-      button.addEventListener('click', () => {
-        const value = input.value.trim();
-        if (!value) return;
-        output.textContent = value;
-        input.value = '';
-      });
+    <div id="reviewSection" hidden>
+      <h2>Review Your Information</h2>
+      <p>Please confirm the information below is correct before submitting.</p>
 
-      const dobInput = document.getElementById('dob');
-      const ageOutput = document.getElementById('calculatedAge');
+      <table>
+        <tr>
+          <th>Field</th>
+          <th>Value</th>
+        </tr>
+        <tr>
+          <td>Full Name</td>
+          <td id="reviewName"></td>
+        </tr>
+        <tr>
+          <td>Date of Birth</td>
+          <td id="reviewDob"></td>
+        </tr>
+        <tr>
+          <td>Age</td>
+          <td id="reviewAge"></td>
+        </tr>
+        <tr>
+          <td>Username</td>
+          <td id="reviewUsername"></td>
+        </tr>
+        <tr>
+          <td>Email</td>
+          <td id="reviewEmail"></td>
+        </tr>
+        <tr>
+          <td>Fun Fact</td>
+          <td id="reviewFunFact"></td>
+        </tr>
+      </table>
 
-      dobInput.addEventListener('change', () => {
-        const dob = new Date(dobInput.value);
-        if (isNaN(dob)) return;
-
-        const today = new Date();
-        let age = today.getFullYear() - dob.getFullYear();
-        const monthDiff = today.getMonth() - dob.getMonth();
-
-        if (
-          monthDiff < 0 ||
-          (monthDiff === 0 && today.getDate() < dob.getDate())
-        ) {
-          age--;
-        }
-
-        ageOutput.textContent = `Age: ${age}`;
-      });
-    </script>
-
-    <!-- Submit Form -->
-    <button type="submit">Submit</button>
+      <button type="button" id="confirmBtn" hidden>Confirm &amp; Submit</button>
+    </div>
 
   </form>
+
+  <!-- Page JavaScript -->
+  <script>
+// This portion of the script handles the fun fact input, age calculation//
+    const output = document.getElementById('funFactOutput');
+    const button = document.getElementById('postBtn');
+
+    button.addEventListener('click', () => {
+      const value = input.value.trim();
+      if (!value) return;
+      output.textContent = value;
+      input.value = '';
+    });
+
+    const dobInput = document.getElementById('dob');
+    const ageOutput = document.getElementById('calculatedAge');
+
+    dobInput.addEventListener('change', () => {
+      const dob = new Date(dobInput.value);
+      if (isNaN(dob)) return;
+
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+
+      if (
+        monthDiff < 0 ||
+        (monthDiff === 0 && today.getDate() < dob.getDate())
+      ) {
+        age--;
+      }
+
+      ageOutput.textContent = `Age: ${age}`;
+    });
+//The age calculation and fun fact sections end here//
+
+// This portion of the script handles the review and submit functionality //
+    const form = document.querySelector('form');
+    const reviewBtn = document.getElementById('reviewBtn');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const reviewSection = document.getElementById('reviewSection');
+
+    const reviewName = document.getElementById('reviewName');
+    const reviewDob = document.getElementById('reviewDob');
+    const reviewAge = document.getElementById('reviewAge');
+    const reviewUsername = document.getElementById('reviewUsername');
+    const reviewEmail = document.getElementById('reviewEmail');
+    const reviewFunFact = document.getElementById('reviewFunFact');
+
+    function populateReviewTable() {
+      reviewName.textContent = document.getElementById('full_name').value.trim();
+      reviewDob.textContent = document.getElementById('dob').value;
+      // calculatedAge is displayed as "Age: X" – extract X for the table
+      reviewAge.textContent = ageOutput.textContent.replace('Age: ', '').trim();
+      reviewUsername.textContent = document.getElementById('user_name').value.trim();
+      reviewEmail.textContent = document.getElementById('email').value.trim();
+      reviewFunFact.textContent = document.getElementById('oneFunFact').value.trim() || output.textContent.trim();
+    }
+
+    reviewBtn.addEventListener('click', () => {
+      populateReviewTable();
+      reviewSection.hidden = false;
+      confirmBtn.hidden = false;
+      reviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      form.submit();
+    });
+// The review and submit functionality ends here //
+  </script>
 
 </body>
 </html>
