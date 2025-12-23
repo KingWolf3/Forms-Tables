@@ -2,6 +2,8 @@
 
 OnRamp assignment repository.
 
+
+
 <!-- From my limited knowledge of swift, I thought you can call scripts/components from other files. 
 
 The idea was to keep the html file clean and readable. It's a little more complicated than I thought (Lol) since htmkl dosn't have a component system like swift.

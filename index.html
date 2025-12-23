@@ -65,7 +65,6 @@
     <div>
       <label for="oneFunFact">What's a fun fact about you?</label>
       <input type="text" id="oneFunFact" name="fun_fact" />
-      <button type="button" id="postBtn">Post</button>
     </div>
 
     <h3 id="funFactOutput"></h3>
@@ -117,13 +116,12 @@
   <script>
 // This portion of the script handles the fun fact input, age calculation//
     const output = document.getElementById('funFactOutput');
-    const button = document.getElementById('postBtn');
+    const input = document.getElementById('oneFunFact');
 
-    button.addEventListener('click', () => {
+    input.addEventListener('blur', () => {
       const value = input.value.trim();
       if (!value) return;
       output.textContent = value;
-      input.value = '';
     });
 
     const dobInput = document.getElementById('dob');
@@ -168,10 +166,16 @@
       reviewAge.textContent = ageOutput.textContent.replace('Age: ', '').trim();
       reviewUsername.textContent = document.getElementById('user_name').value.trim();
       reviewEmail.textContent = document.getElementById('email').value.trim();
-      reviewFunFact.textContent = document.getElementById('oneFunFact').value.trim() || output.textContent.trim();
+      const funFactValue = input.value.trim();
+      reviewFunFact.textContent = funFactValue;
     }
 
     reviewBtn.addEventListener('click', () => {
+      // Sync Fun Fact output before review (so it shows even without blur)
+      const funFactValue = input.value.trim();
+      if (funFactValue) {
+        output.textContent = funFactValue;
+      }
       populateReviewTable();
       reviewSection.hidden = false;
       confirmBtn.hidden = false;
